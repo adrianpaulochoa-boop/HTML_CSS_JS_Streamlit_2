@@ -14,7 +14,7 @@ import streamlit as st
 # dedent elimina la sangría del texto multilínea para que HTML no se muestre como código.
 from textwrap import dedent
 
-st.set_page_config(page_title="HTML 3", page_icon="🛢️", layout="centered")
+st.set_page_config(page_title="CSS 2", page_icon="🛢️", layout="centered")
 
 # st.markdown inserta contenido en la app. Con unsafe_allow_html=True puede renderizar HTML/CSS.
 st.markdown(dedent("""
@@ -40,18 +40,24 @@ st.markdown(dedent("""
 .stApp{background:#12304A;color:#F7FBFF;}
 h1,h2,h3,p,label{color:#F7FBFF !important;}
 .card{
-    border:2px solid rgba(32,230,199,.55);
-    border-radius:30px; overflow:hidden; clip-path: inset(0 round 30px);
-    padding:24px; background:#1B476B;
-    box-shadow:0 14px 36px rgba(4,18,29,.22);
-    transition:transform .22s ease, box-shadow .22s ease;
+    border:2px solid rgba(32,230,199,.60);
+    border-radius:32px; overflow:hidden; clip-path: inset(0 round 32px);
+    padding:26px; background:#1B476B;
+    box-shadow:0 16px 40px rgba(4,18,29,.24);
+    transition:transform .24s ease, box-shadow .24s ease;
 }
-.card:hover{transform:translateY(-4px); box-shadow:0 18px 44px rgba(32,230,199,.18);}
-.value{color:#20E6C7;font-weight:800;}
+.card:hover{
+    transform:translateY(-5px);
+    box-shadow:0 20px 46px rgba(32,230,199,.18);
+}
+.value{color:#20E6C7;font-size:1.25rem;font-weight:800;}
 </style>
 """), unsafe_allow_html=True)
 
-st.markdown(dedent("""
+oil_bopd = st.slider("Petróleo [BOPD]", 100, 5000, 1200, 50)
+water_bwpd = st.slider("Agua [BWPD]", 0, 5000, 600, 50)
+
+st.markdown(dedent(f"""
 
 <!-- ========================================================
      GUÍA RÁPIDA DE HTML
@@ -63,28 +69,11 @@ st.markdown(dedent("""
      class = conecta un elemento HTML con una regla CSS.
      ======================================================== -->
 <div class="card">
-    <h1>Resultado con HTML</h1>
-    <p>Python calcula y HTML presenta el resultado en una tarjeta formal.</p>
+    <h1>Tarjeta curva</h1>
+    <p>Petróleo: <span class="value">{oil_bopd:,} BOPD</span></p>
+    <p>Agua: <span class="value">{water_bwpd:,} BWPD</span></p>
+    <p>En este ejemplo CSS controla bordes, sombras, radio y superficie.</p>
 </div>
 """), unsafe_allow_html=True)
 
-oil_bopd = st.slider("Petróleo [BOPD]", 100, 5000, 1200, 50)
-water_bwpd = st.slider("Agua [BWPD]", 0, 5000, 600, 50)
-oil_price = st.number_input("Precio [USD/bbl]", 1.0, 200.0, 75.0, 1.0)
-
-if st.button("Calcular"):
-    total = oil_bopd + water_bwpd
-    wc = water_bwpd / total * 100 if total else 0
-    monthly = oil_bopd * 30
-    revenue = monthly * oil_price
-
-    st.markdown(dedent(f"""
-    <div class="card">
-        <h2>Resultado operacional</h2>
-        <p>Fluido total: <span class="value">{total:,.0f} BFPD</span></p>
-        <p>Water Cut: <span class="value">{wc:.1f}%</span></p>
-        <p>Petróleo mensual: <span class="value">{monthly:,.0f} bbl</span></p>
-        <p>Ingreso bruto: <span class="value">${revenue:,.0f}</span></p>
-    </div>
-    """), unsafe_allow_html=True)
 
